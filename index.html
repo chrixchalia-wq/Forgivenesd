@@ -6,7 +6,7 @@
 <style>
 body{margin:0;font-family:Georgia,serif;background:#fdf0ec;color:#4a2c35;text-align:center}
 .hero{padding:50px 20px 10px}
-.hero img{width:260px;height:340px;object-fit:cover;border-radius:140px 140px 12px 12px;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.15);background:#ffe8e8}
+.hero img{width:260px;height:340px;object-fit:cover;border-radius:140px 140px 12px 12px;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.15)}
 h1{font-size:48px;font-style:italic;margin:15px 0 5px}
 .sub{color:#e07a9a;font-style:italic;font-size:22px}
 .section{padding:40px 20px}
@@ -23,7 +23,7 @@ h1{font-size:48px;font-style:italic;margin:15px 0 5px}
 <body>
 
 <div class="hero">
-  <img id="topPic" src="lucy.jpg" onerror="tryNext(this, ['lucy.jpeg','lucy.png','Lucy.jpg','IMG_1.jpg'])">
+  <img src="https://i.ibb.co/d9QrtFq/IMG20261127152502.jpg">
   <h1>For Lucy</h1>
   <div class="sub">I made this just for you</div>
   <p><u>Start here</u></p>
@@ -89,7 +89,7 @@ Your babe
 <div class="section">
   <h2>Us, in pictures</h2>
   <p>My favorite view</p>
-  <img id="usPic" src="us.jpg" onerror="tryNext(this, ['us.jpeg','us.png','Us.jpg'])" style="width:100%;max-width:420px;border-radius:20px;border:8px solid #fff;background:#ffe8e8;min-height:200px">
+  <img src="https://i.ibb.co/wNcxFN8c/IMG20261130155817.jpg" style="width:100%;max-width:420px;border-radius:20px;border:8px solid #fff">
 </div>
 
 <div class="section">
@@ -99,23 +99,15 @@ Your babe
 </div>
 
 <script>
-function tryNext(img, list){
-  if(list.length===0) return;
-  img.onerror=null;
-  img.src=list[0];
-  img.onerror=function(){ tryNext(img, list.slice(1)); };
-}
-function openLetter(){
-  document.getElementById('letter1').style.display='block';
-}
+function openLetter(){ document.getElementById('letter1').style.display='block'; }
 function sendChoice(choice){
   try{
-    fetch('https://formspree.io/f/xjyroyek', {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({choice: choice, girl: 'Lucy', time: new Date().toString()})
-    }).catch(()=>{});
+    var data = new FormData();
+    data.append('choice', choice);
+    data.append('girl', 'Lucy');
+    data.append('time', new Date().toString());
+    data.append('_subject', 'Lucy clicked ' + choice);
+    fetch('https://formspree.io/f/xjyroyek', { method: 'POST', mode: 'no-cors', body: data }).catch(()=>{});
   }catch(e){}
 }
 function showYes(){
