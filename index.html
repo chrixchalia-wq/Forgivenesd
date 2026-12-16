@@ -6,7 +6,7 @@
 <style>
 body{margin:0;font-family:Georgia,serif;background:#fdf0ec;color:#4a2c35;text-align:center}
 .hero{padding:50px 20px 10px}
-.hero img{width:260px;height:340px;object-fit:cover;border-radius:140px 140px 12px 12px;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.hero img{width:260px;height:340px;object-fit:cover;border-radius:140px 140px 12px 12px;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.15);background:#ffe8e8}
 h1{font-size:48px;font-style:italic;margin:15px 0 5px}
 .sub{color:#e07a9a;font-style:italic;font-size:22px}
 .section{padding:40px 20px}
@@ -23,7 +23,7 @@ h1{font-size:48px;font-style:italic;margin:15px 0 5px}
 <body>
 
 <div class="hero">
-  <img src="lucy.jpg">
+  <img id="topPic" src="lucy.jpg" onerror="tryNext(this, ['lucy.jpeg','lucy.png','Lucy.jpg','IMG_1.jpg'])">
   <h1>For Lucy</h1>
   <div class="sub">I made this just for you</div>
   <p><u>Start here</u></p>
@@ -32,7 +32,7 @@ h1{font-size:48px;font-style:italic;margin:15px 0 5px}
 <div class="section">
   <h2>A letter for you</h2>
   <p>Tap to open</p>
-  <button class="btn" onclick="document.getElementById('letter1').style.display='block';this.style.display='none'">Open your letter</button>
+  <button class="btn" type="button" onclick="openLetter()">Open your letter</button>
 
   <div class="letter" id="letter1">My dearest Lucy,
 
@@ -46,11 +46,11 @@ But if you don't want this anymore, just tell me the truth. It will hurt, but I 
 
 So tell me, do you still want us?
 
-  <div style="text-align:center">
+  <div style="text-align:center;white-space:normal">
   <b>Do you still want us?</b>
   <div class="choice">
-    <button class="yes" onclick="showYes()">Yes ♥</button>
-    <button class="no" onclick="showNo()">No</button>
+    <button class="yes" type="button" onclick="showYes()">Yes ♥</button>
+    <button class="no" type="button" onclick="showNo()">No</button>
   </div>
   </div>
   </div>
@@ -81,4 +81,63 @@ I really liked you, and a part of me will always care about you. I just want you
 
 Take care of yourself, Lucy. I wish you nothing but peace, success, and true happiness.
 
-With respect
+With respect and love,
+Your babe
+  </div>
+</div>
+
+<div class="section">
+  <h2>Us, in pictures</h2>
+  <p>My favorite view</p>
+  <img id="usPic" src="us.jpg" onerror="tryNext(this, ['us.jpeg','us.png','Us.jpg'])" style="width:100%;max-width:420px;border-radius:20px;border:8px solid #fff;background:#ffe8e8;min-height:200px">
+</div>
+
+<div class="section">
+  <h2>10 reasons I love you</h2>
+  <p>Tap each heart</p>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+function tryNext(img, list){
+  if(list.length===0) return;
+  img.onerror=null;
+  img.src=list[0];
+  img.onerror=function(){ tryNext(img, list.slice(1)); };
+}
+function openLetter(){
+  document.getElementById('letter1').style.display='block';
+}
+function sendChoice(choice){
+  try{
+    fetch('https://formspree.io/f/xjyroyek', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({choice: choice, girl: 'Lucy', time: new Date().toString()})
+    }).catch(()=>{});
+  }catch(e){}
+}
+function showYes(){
+  document.getElementById('yesLetter').style.display='block';
+  document.getElementById('noLetter').style.display='none';
+  sendChoice('YES - She wants us');
+  setTimeout(()=>{document.getElementById('yesLetter').scrollIntoView({behavior:'smooth'})},100);
+}
+function showNo(){
+  document.getElementById('noLetter').style.display='block';
+  document.getElementById('yesLetter').style.display='none';
+  sendChoice('NO - She said no');
+  setTimeout(()=>{document.getElementById('noLetter').scrollIntoView({behavior:'smooth'})},100);
+}
+const reasons=["Your smile makes my worst day better","Your laugh is my favorite sound","You make me feel safe","You are beautiful inside and out","You believe in me","Talking to you feels like home","Your kindness inspires me","You make ordinary days special","I love your heart","You are my favorite person"];
+const grid=document.getElementById('grid');
+reasons.forEach(r=>{
+  const d=document.createElement('div');
+  d.className='card'; d.innerHTML='<span>♥</span>';
+  d.onclick=()=>{d.innerHTML=r; d.style.background='#fff5f2'};
+  grid.appendChild(d);
+});
+</script>
+</body>
+</html>
